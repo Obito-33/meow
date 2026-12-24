@@ -33,7 +33,7 @@ assert parser.has_main, "Missing main landmark"
 assert parser.has_title, "Missing or outdated page title"
 assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
-    "humanStart", "humanStop", "catStart", "catStop", "humanAudio", "catVoiceAudio", "catVoicePlay", "catVoiceStatus", "voicePitch",
+    "humanStart", "humanStop", "humanAudio", "speakMessage", "messageText", "speechLang", "intentChoice", "translateMessage", "translatedResult", "playCatCue", "cueStatus", "speechStatus", "catStart", "catStop",
     "catAudio", "analyzeCat", "audioInsights", "observations",
     "saveEntry", "clearNotes", "historyList", "deleteHistory", "replySound", "replyBody", "replyContext", "interpretReply", "replyInterpretation",
 }
@@ -43,9 +43,11 @@ assert "navigator.mediaDevices.getUserMedia" in source, "Microphone capture is m
 assert "MediaRecorder" in source, "MediaRecorder integration is missing"
 assert "URL.revokeObjectURL" in source, "Object URL cleanup is missing"
 assert "decodeAudioData" in source, "Local audio analysis is missing"
-assert "output.playbackRate=rate" in source, "Cat-directed voice pitch/speed adjustment is missing"
-assert "preservesPitch=false" in source, "Pitch-following playback is not enabled"
-assert "cat-directed cue" in source, "Human-to-cat cue explanation is missing"
+assert "function detectIntent(raw)" in source, "Intent detection is missing"
+assert "new AudioCtx()" in source, "Local synthetic cue generation is missing"
+assert "SpeechRecognition" in source, "Optional speech recognition is missing"
+assert "synthetic cat-like cue" in source, "Cue limitations are not explained"
+assert "selectedIntent==='space'" in source, "Give-space safety behaviour is missing"
 assert "Explore a possible meaning" in source, "Cat response context guide is missing"
 assert "not a translation or medical assessment" in source, "Interpretation uncertainty note is missing"
 assert "body" in source and "context" in source, "Context-based interpretation inputs are missing"
