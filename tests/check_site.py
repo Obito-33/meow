@@ -34,7 +34,7 @@ assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
     "humanStart", "humanStop", "catStart", "catStop", "humanAudio", "catVoiceAudio", "catVoicePlay", "catVoiceStatus", "voicePitch",
     "catAudio", "analyzeCat", "audioInsights", "observations",
-    "saveEntry", "clearNotes", "historyList", "deleteHistory",
+    "saveEntry", "clearNotes", "historyList", "deleteHistory", "replySound", "replyBody", "replyContext", "interpretReply", "replyInterpretation",
 }
 missing = sorted(required_ids - set(parser.ids))
 assert not missing, f"Missing required UI elements: {missing}"
@@ -45,6 +45,9 @@ assert "decodeAudioData" in source, "Local audio analysis is missing"
 assert "output.playbackRate=rate" in source, "Cat-directed voice pitch/speed adjustment is missing"
 assert "preservesPitch=false" in source, "Pitch-following playback is not enabled"
 assert "cat-directed cue" in source, "Human-to-cat cue explanation is missing"
+assert "Explore a possible meaning" in source, "Cat response context guide is missing"
+assert "not a translation or medical assessment" in source, "Interpretation uncertainty note is missing"
+assert "body" in source and "context" in source, "Context-based interpretation inputs are missing"
 assert "innerHTML" not in source, "Avoid unsafe HTML injection APIs"
 assert "fetch(\"https://" not in source and "fetch(\"http://" not in source, "Unexpected external network request found in page source"
 
