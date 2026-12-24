@@ -18,13 +18,14 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}butt
 <header class="top"><div class="brand">🐾 <span>MEOW</span></div><div class="pill">HUMAN ↔ CAT COMMUNICATION</div></header>
 <section class="hero"><div class="cat" aria-hidden="true">🐱</div><div class="eyebrow">Human speech → AI intent → cat-like audio</div><h1>Your words in. Experimental cat-like sound out.</h1><p>Speak through your microphone or type a message. MEOW estimates the intention, then generates a separate synthetic cat-like cue for your speaker. It does not simply pitch-shift your voice.</p></section>
 <section class="grid">
-<article class="card"><h2>🗣️ 1. Speak in any language</h2><p class="sub">Speak or type naturally. The current prototype uses simple phrase rules to estimate intent; a trained AI model is a future research milestone.</p>
+<article class="card"><h2>🗣️ 1. Speak in any language</h2><p class="sub">Speak or type naturally. Use OpenRouter AI through the local Python backend when configured; simple phrase rules remain as an offline fallback.</p>
 <label for="messageText">Your message</label><textarea id="messageText" rows="3" placeholder="Hi dear, come here! / ஹாய் செல்லம், இங்கே வா!" style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#121521;color:var(--text);padding:12px;font:inherit"></textarea>
 <label for="speechLang" style="display:block;margin-top:10px">Speech recognition language</label><select id="speechLang" style="display:block;width:100%;margin:6px 0 10px;padding:10px;border-radius:10px;background:#121521;color:var(--text);border:1px solid var(--line)"><option value="en-IN">English (India)</option><option value="ta-IN">Tamil</option><option value="hi-IN">Hindi</option><option value="en-US">English (US)</option></select>
 <label for="speechLangCustom" style="display:block;margin-top:8px">Other speech language (optional BCP-47 code)</label><input id="speechLangCustom" inputmode="text" autocomplete="off" placeholder="Example: ml-IN, te-IN, bn-IN" style="display:block;width:100%;margin:6px 0 10px;padding:10px;border-radius:10px;background:#121521;color:var(--text);border:1px solid var(--line)"><p class="sub">Browser speech recognition supports only languages provided by your browser. For unsupported languages, type your message and choose the intention manually.</p>
 <button class="bigbtn secondary" id="speakMessage">🎙️ Speak your message</button><p class="status" id="speechStatus" aria-live="polite">Or type your message above.</p>
 <label for="intentChoice" style="display:block;margin-top:8px">Message intention</label><select id="intentChoice" style="display:block;width:100%;margin:6px 0 12px;padding:10px;border-radius:10px;background:#121521;color:var(--text);border:1px solid var(--line)"><option value="auto">Detect automatically</option><option value="greeting">Greeting / hello</option><option value="come">Come here / attention</option><option value="food">Food / feeding</option><option value="play">Play / fun</option><option value="affection">Friendly / affection</option><option value="space">Stop / give me space</option></select>
-<button class="bigbtn" id="translateMessage">Translate intention to cat-like cue</button><div class="note" id="translatedResult" aria-live="polite" hidden></div>
+<button class="bigbtn" id="translateMessage">Translate intention to cat-like cue</button>
+<button class="bigbtn secondary" id="aiIntentBtn" style="margin-top:10px">✨ Understand with OpenRouter AI</button><p class="status" id="aiStatus" aria-live="polite">AI intent analysis is available when the local backend and API key are configured.</p><div class="note" id="translatedResult" aria-live="polite" hidden></div>
 <button class="bigbtn" id="playCatCue" disabled style="margin-top:12px">▶ Play gentle cat-like cue</button><p class="status" id="cueStatus" aria-live="polite">Translate a message first.</p>
 <div class="note"><strong>Important:</strong> This is an experimental sound cue, not real cat-language translation. Cats do not have a proven universal word-for-word language. Keep playback quiet and brief; let your cat walk away.</div>
 <div class="note"><strong>Input note:</strong> The microphone button uses your browser's speech-recognition service when supported. The audio is converted to text before intent detection; this prototype does not yet run a multilingual speech AI model locally.</div></article>
@@ -132,6 +133,27 @@ function showTranslation(){
  document.querySelector('#cueStatus').textContent=selectedIntent==='space'?'No sound will play. Give your cat space.':selectedIntent==='unknown'?'Choose an intention from the list and translate again.':'Ready to play a quiet experimental cue.';
 }
 translateMessage.addEventListener('click',showTranslation);
+async function understandWithAI(){
+ const message=messageText.value.trim(),status=document.querySelector('#aiStatus'),button=document.querySelector('#aiIntentBtn');
+ if(!message){status.textContent='Speak or type a message first.';return}
+ button.disabled=true;status.textContent='Asking OpenRouter AI to estimate the broad intention…';
+ try{
+  const response=await fetch('/api/intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:message})});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(data.detail||'Local AI backend request failed ('+response.status+').');
+  if(!['greeting','come','food','play','affection','space','unknown'].includes(data.intent))throw new Error('The AI returned an unsupported intention.');
+  selectedIntent=data.intent;document.querySelector('#intentChoice').value=data.intent;
+  const info=intentInfo[selectedIntent];translatedResult.hidden=false;translatedResult.replaceChildren();
+  const strong=document.createElement('strong');strong.textContent='OpenRouter AI estimate: '+info.label;
+  const desc=document.createElement('p');desc.style.margin='6px 0';desc.textContent=data.explanation||info.description;
+  const pattern=document.createElement('p');pattern.style.margin='0';pattern.textContent='Experimental cue style: '+info.pattern+'. Confidence: '+Math.round((data.confidence||0)*100)+'%.';
+  translatedResult.append(strong,desc,pattern);playCatCue.disabled=!playableIntents.includes(selectedIntent);cueAudioContext=null;
+  document.querySelector('#cueStatus').textContent=selectedIntent==='space'?'AI recommends giving your cat space; no sound will play.':selectedIntent==='unknown'?'AI could not confidently classify this message. Choose manually if needed.':'AI intent estimate ready. You may play one quiet experimental cue.';
+  status.textContent='AI analysis completed using '+(data.model||'the configured OpenRouter model')+'. This is an estimate, not cat-language translation.';
+ }catch(error){status.textContent=error.message+' Manual intention selection remains available.'}
+ finally{button.disabled=false}
+}
+document.querySelector('#aiIntentBtn').addEventListener('click',understandWithAI);
 function playTone(ctx,frequency,start,duration,peak=0.025,endFrequency=null){
  const osc=ctx.createOscillator(),gain=ctx.createGain();
  osc.type='sine';osc.frequency.setValueAtTime(frequency,start);

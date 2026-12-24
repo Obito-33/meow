@@ -38,3 +38,18 @@ See [the AI research plan](docs/AI_RESEARCH_PLAN.md) for the target architecture
 
 ## Run and deploy
 Open `index.html` from HTTPS or localhost. GitHub Actions runs `python3 tests/check_site.py` and deploys the root folder to GitHub Pages.
+
+
+## Run MEOW locally with OpenRouter
+
+The recommended mode is a local-only FastAPI server. The UI and API are served from `http://127.0.0.1:8765`; the backend binds to loopback and is not exposed to your network.
+
+1. Install Python 3.10 or newer.
+2. Run `run_local.ps1` from PowerShell. It creates a virtual environment and installs dependencies.
+3. On first run, Notepad opens `.env`. Paste your OpenRouter key after `OPENROUTER_API_KEY=`, save, and close Notepad. Never share or commit this file.
+4. Open `http://127.0.0.1:8765`. Use **Understand with OpenRouter AI** for multilingual broad-intent estimation. Manual selection and the browser-local cue generator remain available.
+5. Stop the server with Ctrl+C in its terminal.
+
+The default model is `openrouter/free`; change `OPENROUTER_MODEL` in your local `.env` to another text model slug if desired. Availability, rate limits, and pricing depend on the selected model and account. Set a low usage limit on your API key. Only the human message text is sent to OpenRouter; cat recordings are not sent.
+
+OpenRouter is an external AI service, so message text leaves your PC for inference. The API key stays in the local backend environment and is never sent to the browser. GitHub Pages is a static preview and cannot host this private-key backend.
