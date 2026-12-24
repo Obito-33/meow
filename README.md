@@ -1,1 +1,23 @@
-# meow
+# Meow — Cat Communication Companion
+
+A browser-based MVP for recording a person's gentle voice message, capturing a cat's response, and noting behavioural context.
+
+## Current MVP
+- Responsive single-page web app.
+- Records voice and cat-response audio using the browser microphone.
+- Lets the user replay recordings in the current page.
+- Saves observation notes for the current browser session.
+- Explains the scientific limitation: meows cannot currently be translated into exact human sentences.
+
+## Run
+Open `index.html` from a local web server or deploy the repository with GitHub Pages. Microphone access generally requires HTTPS or localhost and user permission.
+
+## Roadmap
+1. Add a proper audio-session history and consent/privacy controls.
+2. Build an opt-in dataset workflow with careful labelling and owner consent.
+3. Evaluate cat-vocalisation and context models on validated data.
+4. Present model outputs as uncertain possibilities, never guaranteed translations.
+5. Add accessible mobile layouts and optional language support.
+
+## Safety and accuracy
+Do not play loud or repeated sounds to provoke a response. Let cats approach or disengage freely. Audio classification is not a substitute for veterinary advice, and this app does not claim to read a cat's thoughts.
