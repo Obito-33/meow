@@ -33,7 +33,7 @@ assert parser.has_main, "Missing main landmark"
 assert parser.has_title, "Missing or outdated page title"
 assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
-    "speakMessage", "messageText", "speechLang", "intentChoice", "translateMessage", "translatedResult", "playCatCue", "cueStatus", "speechStatus", "catStart", "catStop",
+    "speakMessage", "messageText", "speechLang", "speechLangCustom", "intentChoice", "translateMessage", "translatedResult", "playCatCue", "cueStatus", "speechStatus", "catStart", "catStop",
     "catAudio", "analyzeCat", "audioInsights", "observations",
     "saveEntry", "clearNotes", "historyList", "deleteHistory", "replySound", "replyBody", "replyContext", "interpretReply", "replyInterpretation",
 }
@@ -46,6 +46,7 @@ assert "decodeAudioData" in source, "Local audio analysis is missing"
 assert "function detectIntent(raw)" in source, "Intent detection is missing"
 assert "new AudioCtx()" in source, "Local synthetic cue generation is missing"
 assert "SpeechRecognition" in source, "Optional speech recognition is missing"
+assert "speechLangCustom" in source and "BCP-47" in source, "Custom speech language selection is missing"
 assert "synthetic cat-like cue" in source, "Cue limitations are not explained"
 assert "does not simply pitch-shift your voice" in source, "Separate generated cue output must be explained"
 assert "a trained AI model is a future research milestone" in source, "Rule-based prototype limitation is missing"

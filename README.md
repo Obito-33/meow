@@ -4,7 +4,7 @@ MEOW lets a person speak or type a short message in a supported language, estima
 
 ## Current prototype
 - Text input in any language the user can type.
-- Optional browser speech recognition (availability and language support depend on the browser).
+- Optional browser speech recognition with standard presets and a custom BCP-47 language code (availability still depends on browser support).
 - Simple phrase matching for greeting, come/attention, food, play, affection, and give-space intentions, including common English and Tamil phrases.
 - Manual intention selection when automatic detection is uncertain.
 - Locally generated synthetic chirp/meow-like tones using Web Audio; no external audio files or server upload.
@@ -27,6 +27,10 @@ There is no scientifically validated universal cat language or word-for-word hum
 - [Cats discriminate their names from other words — Scientific Reports (2019)](https://www.nature.com/articles/s41598-019-40616-4)
 - [Cats distinguish cat-directed from human-directed speech — Animal Cognition (2022)](https://pubmed.ncbi.nlm.nih.gov/36280656/)
 - [Acoustic parameters of cat-directed speech — Behavioural Processes (2022)](https://pubmed.ncbi.nlm.nih.gov/36191757/)
+
+## Experimental audio classifier baseline
+
+A consent-first training/evaluation scaffold is in `ml/`. It classifies broad *vocalization types* (for example, meow/purr/trill/hiss) from WAV recordings; it does not infer emotions or translate meanings. It requires a real, labelled dataset with multiple anonymous cats and performs a group split by cat to reduce leakage. No model is bundled or trained because the repository currently has no consented recordings. See [ML setup](ml/README.md).
 
 ## Research roadmap and data schema
 
