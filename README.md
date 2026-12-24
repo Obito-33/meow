@@ -17,10 +17,8 @@ Open `index.html` from a local web server or enable GitHub Pages with **GitHub A
 
 ## Roadmap
 1. Add automated browser tests and accessible recording-state feedback.
-2. Collect owner-consented, labelled recordings before evaluating any machine-learning classifier.
-3. Test candidate models against held-out cats and publish measured limitations.
-2. Build an opt-in dataset workflow with careful labelling and owner consent.
-3. Evaluate cat-vocalisation and context models on validated data.
+2. Build an opt-in, owner-consented dataset with careful labels and privacy controls.
+3. Evaluate candidate vocalisation models on held-out cats and publish measured limitations.
 4. Present model outputs as uncertain possibilities, never guaranteed translations.
 5. Add accessible mobile layouts and optional language support.
 
