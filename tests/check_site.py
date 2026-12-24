@@ -23,13 +23,14 @@ class SiteParser(HTMLParser):
         if tag == "main":
             self.has_main = True
     def handle_data(self, data):
-        if "Meow — Cat Communication Companion" in data:
+        if "MEOW — Talk to Your Cat" in data:
             self.has_title = True
 
 parser = SiteParser()
 parser.feed(source)
 parser.close()
 assert parser.has_main, "Missing main landmark"
+assert parser.has_title, "Missing or outdated page title"
 assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
     "humanStart", "humanStop", "catStart", "catStop", "humanAudio", "catVoiceAudio", "catVoicePlay", "catVoiceStatus", "voicePitch",
