@@ -33,7 +33,7 @@ assert parser.has_main, "Missing main landmark"
 assert parser.has_title, "Missing or outdated page title"
 assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
-    "humanStart", "humanStop", "humanAudio", "speakMessage", "messageText", "speechLang", "intentChoice", "translateMessage", "translatedResult", "playCatCue", "cueStatus", "speechStatus", "catStart", "catStop",
+    "speakMessage", "messageText", "speechLang", "intentChoice", "translateMessage", "translatedResult", "playCatCue", "cueStatus", "speechStatus", "catStart", "catStop",
     "catAudio", "analyzeCat", "audioInsights", "observations",
     "saveEntry", "clearNotes", "historyList", "deleteHistory", "replySound", "replyBody", "replyContext", "interpretReply", "replyInterpretation",
 }
@@ -47,6 +47,8 @@ assert "function detectIntent(raw)" in source, "Intent detection is missing"
 assert "new AudioCtx()" in source, "Local synthetic cue generation is missing"
 assert "SpeechRecognition" in source, "Optional speech recognition is missing"
 assert "synthetic cat-like cue" in source, "Cue limitations are not explained"
+assert "does not simply pitch-shift your voice" in source, "Separate generated cue output must be explained"
+assert "a trained AI model is a future research milestone" in source, "Rule-based prototype limitation is missing"
 assert "selectedIntent==='space'" in source, "Give-space safety behaviour is missing"
 assert "Explore a possible meaning" in source, "Cat response context guide is missing"
 assert "not a translation or medical assessment" in source, "Interpretation uncertainty note is missing"
@@ -64,4 +66,7 @@ try:
 finally:
     script_path.unlink(missing_ok=True)
 
-print("Meow site checks passed: HTML structure, required controls, privacy guardrails, and JavaScript syntax.")
+assert (ROOT / "docs" / "AI_RESEARCH_PLAN.md").exists(), "AI research plan is missing"
+assert (ROOT / "data" / "README.md").exists(), "Dataset preparation guide is missing"
+assert (ROOT / "data" / "cat_observations_template.csv").exists(), "Dataset metadata template is missing"
+print("MEOW checks passed: HTML structure, controls, privacy guardrails, research plan, dataset schema, and JavaScript syntax.")
