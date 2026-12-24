@@ -97,12 +97,12 @@ const translatedResult=document.querySelector('#translatedResult');
 let selectedIntent='unknown',cueAudioContext=null;
 function detectIntent(raw){
  const t=raw.toLowerCase().normalize('NFKC'),has=ps=>ps.some(p=>t.includes(p));
- if(has(['stop','go away','leave me','dont','do not','வேண்டாம்','போ','நிறுத்து','விடு']))return 'space';
- if(has(['food','eat','hungry','dinner','breakfast','சாப்பிட','சாப்பாடு','பசி','உணவு']))return 'food';
- if(has(['play','toy','ball','விளையாடு','விளையாட','ஆடு']))return 'play';
- if(has(['come here','come','come to me','இங்கே வா','இங்க வா','வா','வாங்க','கிட்ட வா']))return 'come';
- if(has(['hello','hi','hey','வணக்கம்','ஹாய்','ஹலோ','வந்துட்டியா']))return 'greeting';
- if(has(['love you','dear','sweet','good cat','செல்லம்','குட்டி','அன்பு']))return 'affection';
+ if(has(['stop','go away','leave me','dont','do not','vendam','poga','niruthu','வேண்டாம்','போ','நிறுத்து','விடு']))return 'space';
+ if(has(['food','eat','hungry','dinner','breakfast','saapadu','sapadu','saapida','pasikkuthu','சாப்பிட','சாப்பாடு','பசி','உணவு']))return 'food';
+ if(has(['play','toy','ball','vilayaadu','vilayadu','விளையாடு','விளையாட','ஆடு']))return 'play';
+ if(has(['come here','come','come to me','inga vaa','inge vaa','va da','va di','கிட்ட வா','இங்கே வா','இங்க வா','வா','வாங்க']))return 'come';
+ if(has(['hello','hi','hey','vanakkam','vanakam','ஹாய்','ஹலோ','வணக்கம்','வந்துட்டியா']))return 'greeting';
+ if(has(['love you','dear','sweet','good cat','chellam','kuttie','செல்லம்','குட்டி','அன்பு']))return 'affection';
  return 'unknown';
 }
 const intentInfo={
