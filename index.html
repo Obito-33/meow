@@ -9,7 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#34233d 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
 .wrap{width:min(980px,calc(100% - 32px));margin:auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{font-size:1.35rem;font-weight:800;letter-spacing:.04em}.brand span{color:var(--pink)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.8rem}
 .hero{text-align:center;margin:20px auto 30px;max-width:700px}.cat{font-size:4rem;line-height:1.2}.eyebrow{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);margin:0 auto;max-width:590px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#191c27);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 6px}.sub{color:var(--muted);font-size:.9rem;margin:0 0 18px}.bigbtn{width:100%;border:0;border-radius:14px;padding:14px 16px;font:700 1rem inherit;cursor:pointer;background:var(--pink);color:#27131b;min-height:50px}.bigbtn.secondary{background:var(--panel2);color:var(--text);border:1px solid #4b526b}.bigbtn:disabled{opacity:.45;cursor:not-allowed}.bigbtn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.status{min-height:28px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.audio{width:100%;margin-top:12px}.meter{height:6px;background:#34394c;border-radius:10px;overflow:hidden;margin:14px 0}.meter>i{display:block;height:100%;width:0;background:var(--pink);transition:width .15s}.note{margin-top:16px;padding:14px;border-radius:14px;background:#292437;color:#e8dce9;font-size:.88rem}.full{grid-column:1/-1}.response{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}.response h2{margin:0 0 8px}.response p{color:var(--muted);margin:0}.tag{display:inline-block;border-radius:99px;background:#343044;color:#ffd6e0;padding:4px 10px;font-size:.75rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#191c27);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 6px}.sub{color:var(--muted);font-size:.9rem;margin:0 0 18px}.bigbtn{width:100%;border:0;border-radius:14px;padding:14px 16px;font:700 1rem system-ui;cursor:pointer;background:var(--pink);color:#27131b;min-height:50px}.bigbtn.secondary{background:var(--panel2);color:var(--text);border:1px solid #4b526b}.bigbtn:disabled{opacity:.45;cursor:not-allowed}.bigbtn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.status{min-height:28px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.audio{width:100%;margin-top:12px}.meter{height:6px;background:#34394c;border-radius:10px;overflow:hidden;margin:14px 0}.meter>i{display:block;height:100%;width:0;background:var(--pink);transition:width .15s}.note{margin-top:16px;padding:14px;border-radius:14px;background:#292437;color:#e8dce9;font-size:.88rem}.full{grid-column:1/-1}.response{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}.response h2{margin:0 0 8px}.response p{color:var(--muted);margin:0}.tag{display:inline-block;border-radius:99px;background:#343044;color:#ffd6e0;padding:4px 10px;font-size:.75rem;margin-bottom:10px}
 footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}button{font-family:inherit}
 @media(max-width:680px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{margin-bottom:24px}.card{padding:18px}}
 </style>
@@ -20,10 +20,10 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}butt
 <section class="grid">
 <article class="card"><h2>🎙️ Your voice</h2><p class="sub">Record a short, calm message. Keep your voice gentle and the volume low.</p><button class="bigbtn" id="humanStart">Start voice recording</button><button class="bigbtn secondary" id="humanStop" disabled>Stop recording</button><p class="status" id="humanStatus" aria-live="polite">Microphone not started.</p><audio class="audio" id="humanAudio" controls hidden></audio></article>
 <article class="card"><h2>🐈 Listen to your cat</h2><p class="sub">After giving your cat space to respond, record any meows or other sounds you hear.</p><button class="bigbtn" id="catStart">Record cat response</button><button class="bigbtn secondary" id="catStop" disabled>Stop recording</button><p class="status" id="catStatus" aria-live="polite">Ready when your cat is comfortable.</p><audio class="audio" id="catAudio" controls hidden></audio></article>
-<article class="card full"><h2>📝 What did you notice?</h2><p class="sub">Add context such as body posture, tail movement, ears, and what was happening nearby. These clues matter alongside sound.</p><textarea id="observations" rows="3" placeholder="Example: looked toward me, ears relaxed, then meowed..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#121521;color:var(--text);padding:12px;font:inherit"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="bigbtn" id="saveEntry" style="width:auto;flex:1">Save session notes</button><button class="bigbtn secondary" id="clearNotes" style="width:auto">Clear notes</button></div><p class="status" id="saveStatus" aria-live="polite"></p></article>
+<article class="card full"><h2>📝 What did you notice?</h2><p class="sub">Add context such as body posture, tail movement, ears, and what was happening nearby. These clues matter alongside sound.</p><textarea id="observations" rows="3" placeholder="Example: looked toward me, ears relaxed, then meowed..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#121521;color:var(--text);padding:12px;font:inherit"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="bigbtn" id="saveEntry" style="width:auto;flex:1">Save session notes</button><button class="bigbtn secondary" id="clearNotes" style="width:auto">Clear notes</button></div><p class="status" id="saveStatus" aria-live="polite"></p><div class="note" style="margin-top:14px"><strong>Saved notes in this session</strong><ul id="historyList" style="padding-left:20px;margin:8px 0 0"></ul><button class="bigbtn secondary" id="deleteHistory" style="margin-top:12px">Delete saved notes</button></div></article>
 </section>
 <section class="response"><span class="tag">Important science note</span><h2>Can AI translate every meow?</h2><p>Not reliably. Cat vocalisations do not have a proven one-to-one translation into human sentences. This first version records audio and observations; it does not claim to know exactly what a cat is thinking. Future AI analysis should describe possible interpretations with uncertainty.</p></section>
-<footer>Meow MVP · Audio stays in this browser session. No audio is uploaded by this prototype.</footer>
+<footer>Meow MVP · Audio recordings stay in this page and are not uploaded. Notes are kept in session storage and cleared when the browser session ends; use Delete saved notes to remove them sooner.</footer>
 </main>
 <script>
 const humanStart=document.querySelector('#humanStart'),humanStop=document.querySelector('#humanStop'),catStart=document.querySelector('#catStart'),catStop=document.querySelector('#catStop');
@@ -54,12 +54,29 @@ async function start(kind){
 function stop(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
 function setButtons(){humanStart.disabled=activeKind!==null;catStart.disabled=activeKind!==null;humanStop.disabled=activeKind!=='human';catStop.disabled=activeKind!=='cat'}
 humanStart.addEventListener('click',()=>start('human'));catStart.addEventListener('click',()=>start('cat'));humanStop.addEventListener('click',stop);catStop.addEventListener('click',stop);
+const historyList=document.querySelector('#historyList');
+function readNotes(){try{return JSON.parse(sessionStorage.getItem('meow-notes')||'[]')}catch{return []}}
+function renderNotes(){
+ const entries=readNotes();historyList.replaceChildren();
+ if(!entries.length){const li=document.createElement('li');li.textContent='No saved notes yet.';historyList.append(li);return}
+ entries.slice().reverse().forEach(entry=>{
+  const li=document.createElement('li');li.style.marginBottom='8px';
+  const strong=document.createElement('strong');strong.textContent=entry.date+' — ';
+  const span=document.createElement('span');span.textContent=entry.text;
+  li.append(strong,span);historyList.append(li);
+ });
+}
 document.querySelector('#saveEntry').addEventListener('click',()=>{
  const text=document.querySelector('#observations').value.trim();
  if(!text){document.querySelector('#saveStatus').textContent='Add an observation before saving.';return}
- const entries=JSON.parse(sessionStorage.getItem('meow-notes')||'[]');entries.push({date:new Date().toLocaleString(),text});sessionStorage.setItem('meow-notes',JSON.stringify(entries));
- document.querySelector('#saveStatus').textContent='Notes saved for this browser session.';
+ const entries=readNotes();entries.push({date:new Date().toLocaleString(),text});sessionStorage.setItem('meow-notes',JSON.stringify(entries));
+ document.querySelector('#saveStatus').textContent='Notes saved for this browser session.';renderNotes();
 });
-document.querySelector('#clearNotes').addEventListener('click',()=>{document.querySelector('#observations').value='';document.querySelector('#saveStatus').textContent='Notes cleared.'});
+document.querySelector('#clearNotes').addEventListener('click',()=>{document.querySelector('#observations').value='';document.querySelector('#saveStatus').textContent='Draft cleared. Previously saved notes remain below.'});
+document.querySelector('#deleteHistory').addEventListener('click',()=>{
+ sessionStorage.removeItem('meow-notes');renderNotes();
+ document.querySelector('#saveStatus').textContent='All saved notes from this browser session were deleted.';
+});
+renderNotes();
 window.addEventListener('beforeunload',()=>Object.values(urls).forEach(u=>u&&URL.revokeObjectURL(u)));
 </script></body></html>
