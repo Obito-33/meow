@@ -19,7 +19,7 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}butt
 <section class="hero"><div class="cat" aria-hidden="true">🐱</div><div class="eyebrow">Listen • Observe • Understand</div><h1>A little closer to your cat.</h1><p>Record a gentle voice message, listen for your cat's response, and keep an audio journal of what happens.</p></section>
 <section class="grid">
 <article class="card"><h2>🎙️ Your voice</h2><p class="sub">Record a short, calm message. Keep your voice gentle and the volume low.</p><button class="bigbtn" id="humanStart">Start voice recording</button><button class="bigbtn secondary" id="humanStop" disabled>Stop recording</button><p class="status" id="humanStatus" aria-live="polite">Microphone not started.</p><audio class="audio" id="humanAudio" controls hidden></audio></article>
-<article class="card"><h2>🐈 Listen to your cat</h2><p class="sub">After giving your cat space to respond, record any meows or other sounds you hear.</p><button class="bigbtn" id="catStart">Record cat response</button><button class="bigbtn secondary" id="catStop" disabled>Stop recording</button><p class="status" id="catStatus" aria-live="polite">Ready when your cat is comfortable.</p><audio class="audio" id="catAudio" controls hidden></audio></article>
+<article class="card"><h2>🐈 Listen to your cat</h2><p class="sub">After giving your cat space to respond, record any meows or other sounds you hear.</p><button class="bigbtn" id="catStart">Record cat response</button><button class="bigbtn secondary" id="catStop" disabled>Stop recording</button><p class="status" id="catStatus" aria-live="polite">Ready when your cat is comfortable.</p><audio class="audio" id="catAudio" controls hidden></audio><button class="bigbtn secondary" id="analyzeCat" disabled style="margin-top:12px">Analyze audio signal</button><div class="note" id="audioInsights" aria-live="polite" hidden></div></article>
 <article class="card full"><h2>📝 What did you notice?</h2><p class="sub">Add context such as body posture, tail movement, ears, and what was happening nearby. These clues matter alongside sound.</p><textarea id="observations" rows="3" placeholder="Example: looked toward me, ears relaxed, then meowed..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#121521;color:var(--text);padding:12px;font:inherit"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="bigbtn" id="saveEntry" style="width:auto;flex:1">Save session notes</button><button class="bigbtn secondary" id="clearNotes" style="width:auto">Clear notes</button></div><p class="status" id="saveStatus" aria-live="polite"></p><div class="note" style="margin-top:14px"><strong>Saved notes in this session</strong><ul id="historyList" style="padding-left:20px;margin:8px 0 0"></ul><button class="bigbtn secondary" id="deleteHistory" style="margin-top:12px">Delete saved notes</button></div></article>
 </section>
 <section class="response"><span class="tag">Important science note</span><h2>Can AI translate every meow?</h2><p>Not reliably. Cat vocalisations do not have a proven one-to-one translation into human sentences. This first version records audio and observations; it does not claim to know exactly what a cat is thinking. Future AI analysis should describe possible interpretations with uncertainty.</p></section>
@@ -42,7 +42,7 @@ async function start(kind){
    if(urls[kind])URL.revokeObjectURL(urls[kind]);
    urls[kind]=URL.createObjectURL(blob);
    const player=document.querySelector(kind==='human'?'#humanAudio':'#catAudio');
-   player.src=urls[kind];player.hidden=false;
+   player.src=urls[kind];player.hidden=false;if(kind==='cat'){document.querySelector('#analyzeCat').disabled=false;document.querySelector('#audioInsights').hidden=true;}
    document.querySelector(kind==='human'?'#humanStatus':'#catStatus').textContent='Recording saved in this page. Use the player to listen.';
    stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;activeKind=null;setButtons();
   };
@@ -51,6 +51,33 @@ async function start(kind){
   setButtons();
  }catch(err){document.querySelector(kind==='human'?'#humanStatus':'#catStatus').textContent=err.message||'Microphone permission was not available.';stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;activeKind=null;setButtons()}
 }
+async function analyzeCatAudio(){
+ const button=document.querySelector('#analyzeCat'),panel=document.querySelector('#audioInsights'),player=document.querySelector('#catAudio');
+ if(!player.src)return;
+ button.disabled=true;button.textContent='Analyzing audio…';panel.hidden=false;panel.textContent='Reading audio locally in this browser…';
+ let context;
+ try{
+  const response=await fetch(player.src);const bytes=await response.arrayBuffer();
+  context=new (window.AudioContext||window.webkitAudioContext)();
+  const decoded=await context.decodeAudioData(bytes);
+  const data=decoded.getChannelData(0);let sum=0,crossings=0,peak=0;
+  for(let i=0;i<data.length;i++){
+   const value=data[i];sum+=value*value;peak=Math.max(peak,Math.abs(value));
+   if(i>0&&((data[i-1]>=0&&value<0)||(data[i-1]<0&&value>=0)))crossings++;
+  }
+  const rms=Math.sqrt(sum/data.length),zcr=crossings/Math.max(1,data.length-1);
+  const seconds=decoded.duration;
+  const level=rms<0.015?'very quiet':rms<0.08?'quiet':rms<0.25?'moderate':'loud';
+  const texture=zcr<0.03?'mostly smooth/low-frequency':zcr<0.12?'mixed tonal and noisy': 'more noise-like / higher-frequency';
+  panel.replaceChildren();
+  const title=document.createElement('strong');title.textContent='Basic audio signal summary';
+  const details=document.createElement('p');details.style.margin='8px 0 0';details.textContent='Duration: '+seconds.toFixed(1)+' s · Average level: '+level+' · Signal texture: '+texture+'.';
+  const caveat=document.createElement('p');caveat.style.margin='8px 0 0';caveat.textContent='These are simple acoustic measurements, not AI, emotion detection, or a translation of your cat’s meaning. Background noise and microphone distance affect results.';
+  panel.append(title,details,caveat);
+ }catch(error){panel.textContent='Could not analyze this recording in this browser. You can still play it above.'}
+ finally{if(context)await context.close();button.disabled=false;button.textContent='Analyze audio signal'}
+}
+document.querySelector('#analyzeCat').addEventListener('click',analyzeCatAudio);
 function stop(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
 function setButtons(){humanStart.disabled=activeKind!==null;catStart.disabled=activeKind!==null;humanStop.disabled=activeKind!=='human';catStop.disabled=activeKind!=='cat'}
 humanStart.addEventListener('click',()=>start('human'));catStart.addEventListener('click',()=>start('cat'));humanStop.addEventListener('click',stop);catStop.addEventListener('click',stop);
