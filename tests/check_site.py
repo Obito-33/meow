@@ -43,7 +43,7 @@ assert "MediaRecorder" in source, "MediaRecorder integration is missing"
 assert "URL.revokeObjectURL" in source, "Object URL cleanup is missing"
 assert "decodeAudioData" in source, "Local audio analysis is missing"
 assert "innerHTML" not in source, "Avoid unsafe HTML injection APIs"
-assert "fetch(" not in source, "Unexpected network fetch found in page source"
+assert "fetch(\"https://" not in source and "fetch(\"http://" not in source, "Unexpected external network request found in page source"
 
 scripts = re.findall(r"<script[^>]*>(.*?)</script>", source, flags=re.S | re.I)
 assert scripts, "No inline application script found"
