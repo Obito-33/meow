@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171923"><meta name="description" content="Meow — a gentle audio journal for understanding your cat's responses.">
+<title>Meow — Cat Communication Companion</title>
+<style>
+:root{color-scheme:dark;--bg:#11131b;--panel:#1b1e2a;--panel2:#232737;--text:#f5f3ee;--muted:#a8adbd;--pink:#ff8ca8;--gold:#ffd38a;--line:#34394c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#34233d 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{width:min(980px,calc(100% - 32px));margin:auto;padding:34px 0 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:34px}.brand{font-size:1.35rem;font-weight:800;letter-spacing:.04em}.brand span{color:var(--pink)}.pill{border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--muted);font-size:.8rem}
+.hero{text-align:center;margin:20px auto 30px;max-width:700px}.cat{font-size:4rem;line-height:1.2}.eyebrow{color:var(--pink);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.75rem}.hero h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);margin:0 auto;max-width:590px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,var(--panel),#191c27);border:1px solid var(--line);border-radius:22px;padding:22px;min-width:0}.card h2{font-size:1.15rem;margin:0 0 6px}.sub{color:var(--muted);font-size:.9rem;margin:0 0 18px}.bigbtn{width:100%;border:0;border-radius:14px;padding:14px 16px;font:700 1rem inherit;cursor:pointer;background:var(--pink);color:#27131b;min-height:50px}.bigbtn.secondary{background:var(--panel2);color:var(--text);border:1px solid #4b526b}.bigbtn:disabled{opacity:.45;cursor:not-allowed}.bigbtn:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.status{min-height:28px;color:var(--gold);font-size:.88rem;margin:12px 0 0}.audio{width:100%;margin-top:12px}.meter{height:6px;background:#34394c;border-radius:10px;overflow:hidden;margin:14px 0}.meter>i{display:block;height:100%;width:0;background:var(--pink);transition:width .15s}.note{margin-top:16px;padding:14px;border-radius:14px;background:#292437;color:#e8dce9;font-size:.88rem}.full{grid-column:1/-1}.response{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;margin-top:16px}.response h2{margin:0 0 8px}.response p{color:var(--muted);margin:0}.tag{display:inline-block;border-radius:99px;background:#343044;color:#ffd6e0;padding:4px 10px;font-size:.75rem;margin-bottom:10px}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}button{font-family:inherit}
+@media(max-width:680px){.grid{grid-template-columns:1fr}.full{grid-column:auto}.top{margin-bottom:24px}.card{padding:18px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">🐾 <span>MEOW</span></div><div class="pill">CAT COMMUNICATION COMPANION · MVP</div></header>
+<section class="hero"><div class="cat" aria-hidden="true">🐱</div><div class="eyebrow">Listen • Observe • Understand</div><h1>A little closer to your cat.</h1><p>Record a gentle voice message, listen for your cat's response, and keep an audio journal of what happens.</p></section>
+<section class="grid">
+<article class="card"><h2>🎙️ Your voice</h2><p class="sub">Record a short, calm message. Keep your voice gentle and the volume low.</p><button class="bigbtn" id="humanStart">Start voice recording</button><button class="bigbtn secondary" id="humanStop" disabled>Stop recording</button><p class="status" id="humanStatus" aria-live="polite">Microphone not started.</p><audio class="audio" id="humanAudio" controls hidden></audio></article>
+<article class="card"><h2>🐈 Listen to your cat</h2><p class="sub">After giving your cat space to respond, record any meows or other sounds you hear.</p><button class="bigbtn" id="catStart">Record cat response</button><button class="bigbtn secondary" id="catStop" disabled>Stop recording</button><p class="status" id="catStatus" aria-live="polite">Ready when your cat is comfortable.</p><audio class="audio" id="catAudio" controls hidden></audio></article>
+<article class="card full"><h2>📝 What did you notice?</h2><p class="sub">Add context such as body posture, tail movement, ears, and what was happening nearby. These clues matter alongside sound.</p><textarea id="observations" rows="3" placeholder="Example: looked toward me, ears relaxed, then meowed..." style="width:100%;resize:vertical;border:1px solid var(--line);border-radius:12px;background:#121521;color:var(--text);padding:12px;font:inherit"></textarea><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="bigbtn" id="saveEntry" style="width:auto;flex:1">Save session notes</button><button class="bigbtn secondary" id="clearNotes" style="width:auto">Clear notes</button></div><p class="status" id="saveStatus" aria-live="polite"></p></article>
+</section>
+<section class="response"><span class="tag">Important science note</span><h2>Can AI translate every meow?</h2><p>Not reliably. Cat vocalisations do not have a proven one-to-one translation into human sentences. This first version records audio and observations; it does not claim to know exactly what a cat is thinking. Future AI analysis should describe possible interpretations with uncertainty.</p></section>
+<footer>Meow MVP · Audio stays in this browser session. No audio is uploaded by this prototype.</footer>
+</main>
+<script>
+const humanStart=document.querySelector('#humanStart'),humanStop=document.querySelector('#humanStop'),catStart=document.querySelector('#catStart'),catStop=document.querySelector('#catStop');
+const humanStatus=document.querySelector('#humanStatus'),catStatus=document.querySelector('#catStatus');
+let stream=null,recorder=null,chunks=[],activeKind=null;
+const urls={human:null,cat:null};
+async function start(kind){
+ if(recorder&&recorder.state!=='inactive')return;
+ try{
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('This browser does not support audio recording. Try a recent version of Chrome, Edge, or Firefox on HTTPS or localhost.');
+  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks=[];activeKind=kind;recorder=new MediaRecorder(stream);
+  recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  recorder.onstop=()=>{
+   const blob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+   if(urls[kind])URL.revokeObjectURL(urls[kind]);
+   urls[kind]=URL.createObjectURL(blob);
+   const player=document.querySelector(kind==='human'?'#humanAudio':'#catAudio');
+   player.src=urls[kind];player.hidden=false;
+   document.querySelector(kind==='human'?'#humanStatus':'#catStatus').textContent='Recording saved in this page. Use the player to listen.';
+   stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;activeKind=null;setButtons();
+  };
+  recorder.start();
+  document.querySelector(kind==='human'?'#humanStatus':'#catStatus').textContent='Recording… Select Stop when finished.';
+  setButtons();
+ }catch(err){document.querySelector(kind==='human'?'#humanStatus':'#catStatus').textContent=err.message||'Microphone permission was not available.';stream?.getTracks().forEach(t=>t.stop());stream=null;recorder=null;activeKind=null;setButtons()}
+}
+function stop(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
+function setButtons(){humanStart.disabled=activeKind!==null;catStart.disabled=activeKind!==null;humanStop.disabled=activeKind!=='human';catStop.disabled=activeKind!=='cat'}
+humanStart.addEventListener('click',()=>start('human'));catStart.addEventListener('click',()=>start('cat'));humanStop.addEventListener('click',stop);catStop.addEventListener('click',stop);
+document.querySelector('#saveEntry').addEventListener('click',()=>{
+ const text=document.querySelector('#observations').value.trim();
+ if(!text){document.querySelector('#saveStatus').textContent='Add an observation before saving.';return}
+ const entries=JSON.parse(sessionStorage.getItem('meow-notes')||'[]');entries.push({date:new Date().toLocaleString(),text});sessionStorage.setItem('meow-notes',JSON.stringify(entries));
+ document.querySelector('#saveStatus').textContent='Notes saved for this browser session.';
+});
+document.querySelector('#clearNotes').addEventListener('click',()=>{document.querySelector('#observations').value='';document.querySelector('#saveStatus').textContent='Notes cleared.'});
+window.addEventListener('beforeunload',()=>Object.values(urls).forEach(u=>u&&URL.revokeObjectURL(u)));
+</script></body></html>
