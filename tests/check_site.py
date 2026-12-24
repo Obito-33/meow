@@ -32,7 +32,7 @@ parser.close()
 assert parser.has_main, "Missing main landmark"
 assert len(parser.ids) == len(set(parser.ids)), "Duplicate HTML id found"
 required_ids = {
-    "humanStart", "humanStop", "catStart", "catStop", "humanAudio",
+    "humanStart", "humanStop", "catStart", "catStop", "humanAudio", "catVoiceAudio", "catVoicePlay", "catVoiceStatus", "voicePitch",
     "catAudio", "analyzeCat", "audioInsights", "observations",
     "saveEntry", "clearNotes", "historyList", "deleteHistory",
 }
@@ -42,6 +42,9 @@ assert "navigator.mediaDevices.getUserMedia" in source, "Microphone capture is m
 assert "MediaRecorder" in source, "MediaRecorder integration is missing"
 assert "URL.revokeObjectURL" in source, "Object URL cleanup is missing"
 assert "decodeAudioData" in source, "Local audio analysis is missing"
+assert "output.playbackRate=rate" in source, "Cat-directed voice pitch/speed adjustment is missing"
+assert "preservesPitch=false" in source, "Pitch-following playback is not enabled"
+assert "cat-directed cue" in source, "Human-to-cat cue explanation is missing"
 assert "innerHTML" not in source, "Avoid unsafe HTML injection APIs"
 assert "fetch(\"https://" not in source and "fetch(\"http://" not in source, "Unexpected external network request found in page source"
 
