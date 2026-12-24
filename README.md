@@ -1,4 +1,4 @@
-# MEOW — Experimental Human-to-Cat Cue Companion
+# MEOW — Experimental Human-to-Cat Communication Research Prototype
 
 MEOW lets a person speak or type a short message in a supported language, estimates a broad intention, and plays a short, quiet, synthetic cat-like sound cue.
 
@@ -27,6 +27,10 @@ There is no scientifically validated universal cat language or word-for-word hum
 - [Cats discriminate their names from other words — Scientific Reports (2019)](https://www.nature.com/articles/s41598-019-40616-4)
 - [Cats distinguish cat-directed from human-directed speech — Animal Cognition (2022)](https://pubmed.ncbi.nlm.nih.gov/36280656/)
 - [Acoustic parameters of cat-directed speech — Behavioural Processes (2022)](https://pubmed.ncbi.nlm.nih.gov/36191757/)
+
+## Research roadmap and data schema
+
+See [the AI research plan](docs/AI_RESEARCH_PLAN.md) for the target architecture, milestones, evaluation gates, and animal-welfare requirements. The [data folder](data/README.md) contains a metadata-only CSV template; it contains no real recordings or trained model. Do not commit private animal audio or personal information.
 
 ## Run and deploy
 Open `index.html` from HTTPS or localhost. GitHub Actions runs `python3 tests/check_site.py` and deploys the root folder to GitHub Pages.
