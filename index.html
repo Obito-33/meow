@@ -34,8 +34,8 @@ footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:26px}butt
 <footer>MEOW research prototype · Cat recordings stay in this page and are not uploaded. Experimental cues are generated locally in your browser. Speech recognition may use your browser's service. Session notes are stored in session storage and cleared when the browser session ends.</footer>
 </main>
 <script>
-const humanStart=document.querySelector('#humanStart'),humanStop=document.querySelector('#humanStop'),catStart=document.querySelector('#catStart'),catStop=document.querySelector('#catStop');
-const humanStatus=document.querySelector('#humanStatus'),catStatus=document.querySelector('#catStatus');
+const catStart=document.querySelector('#catStart'),catStop=document.querySelector('#catStop');
+const catStatus=document.querySelector('#catStatus');
 let stream=null,recorder=null,chunks=[],activeKind=null;
 const urls={human:null,cat:null};
 
@@ -168,8 +168,8 @@ speakMessage.addEventListener('click',()=>{
 });
 
 function stop(){if(recorder&&recorder.state!=='inactive')recorder.stop()}
-function setButtons(){humanStart.disabled=activeKind!==null;catStart.disabled=activeKind!==null;humanStop.disabled=activeKind!=='human';catStop.disabled=activeKind!=='cat'}
-humanStart.addEventListener('click',()=>start('human'));catStart.addEventListener('click',()=>start('cat'));humanStop.addEventListener('click',stop);catStop.addEventListener('click',stop);
+function setButtons(){catStart.disabled=activeKind!==null;catStop.disabled=activeKind!=='cat'}
+catStart.addEventListener('click',()=>start('cat'));catStop.addEventListener('click',stop);
 document.querySelector('#interpretReply').addEventListener('click',()=>{
  const sound=document.querySelector('#replySound').value;
  const body=document.querySelector('#replyBody').value;
