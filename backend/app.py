@@ -20,6 +20,8 @@ class IntentRequest(BaseModel):
 
 def parse_intent_response(content: str) -> dict:
     payload = json.loads(content.strip())
+    if not isinstance(payload, dict):
+        raise ValueError("OpenRouter response must be a JSON object.")
     intent = payload.get("intent", "unknown")
     if intent not in ALLOWED:
         intent = "unknown"
