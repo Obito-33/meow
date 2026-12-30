@@ -14,5 +14,11 @@ class IntentParsingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_intent_response("not json")
 
+    def test_non_object_json_rejected(self):
+        for content in ("null", "[]", "123", "\"text\""):
+            with self.subTest(content=content):
+                with self.assertRaises(ValueError):
+                    parse_intent_response(content)
+
 if __name__ == "__main__":
     unittest.main()
